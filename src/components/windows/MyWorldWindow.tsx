@@ -56,7 +56,7 @@ export const MyWorldWindow = () => {
                 <p>Just tryna flow like water 😎</p>
                 <iframe
                   className="youtube-video"
-                  src="https://www.youtube.com/embed/cJMwBwFj5nQ"
+                  src="https://www.youtube.com/embed/APx2yFA0-B4"
                   title="YouTube video player"
                   frameBorder="0"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"

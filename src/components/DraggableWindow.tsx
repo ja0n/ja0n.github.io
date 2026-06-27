@@ -1,5 +1,6 @@
-import { useState, useEffect, ReactNode } from 'react'
-import { useDraggable } from '@dnd-kit/core'
+import { ReactNode, useRef } from 'react'
+import Draggable from 'react-draggable'
+import type { DraggableData, DraggableEvent } from 'react-draggable'
 import { useWindowManager } from '../contexts/WindowManagerContext'
 
 interface DraggableWindowProps {
@@ -9,42 +10,43 @@ interface DraggableWindowProps {
   style?: React.CSSProperties
 }
 
-export const DraggableWindow = ({ id, children, className = '', style }: DraggableWindowProps) => {
-  const { windows, focusedWindow, focusWindow } = useWindowManager()
-  const [position, setPosition] = useState({ x: 0, y: 0 })
+// :D
+const DraggableComponent = Draggable as any
 
-  // Find the current window state
+
+export const DraggableWindow = ({ id, children, className = '', style }: DraggableWindowProps) => {
+  const { windows, focusedWindow, focusWindow, updatePosition } = useWindowManager()
+  const nodeRef = useRef<HTMLDivElement>(null)
+
   const windowState = windows.find(w => w.id === id)
 
-  useEffect(() => {
-    if (windowState) {
-      setPosition(windowState.position)
-    }
-  }, [windowState])
-
-  const { attributes, listeners, setNodeRef, transform } = useDraggable({
-    id: id
-  })
-
-  const handleFocus = () => {
-    focusWindow(id)
-  }
-
-  // Calculate final position
-  const finalPosition = transform
-    ? {
-        x: position.x + transform.x,
-        y: position.y + transform.y
-      }
-    : position
-
+  const position = windowState?.position || { x: 0, y: 0 }
   const isFocused = focusedWindow === id
   const zIndex = windowState?.zIndex || 1
 
+  const handleFocus = () => {
+     focusWindow(id)
+  }
+
+  const handleDrag = (_e: DraggableEvent, data: DraggableData) => {
+    updatePosition(id, { x: data.x, y: data.y })
+  }
+
+  // Separate title bar from other children
+  const { titleBarChild, otherChildren } = (Array.isArray(children) ? children : [children])
+    .reduce<{ titleBarChild: any; otherChildren: any[] }>(
+      (acc, child: any) => {
+        if (child?.type === 'div' && child?.props?.className?.includes('title-bar'))
+          acc.titleBarChild = child
+        else
+          acc.otherChildren.push(child)
+        return acc
+      },
+      { titleBarChild: undefined, otherChildren: [] }
+    )
+
   const windowStyle: React.CSSProperties = {
     position: 'absolute',
-    left: `${finalPosition.x}px`,
-    top: `${finalPosition.y}px`,
     zIndex: zIndex,
     opacity: windowState?.isMinimized ? 0 : 1,
     pointerEvents: windowState?.isMinimized ? 'none' : 'auto',
@@ -52,16 +54,24 @@ export const DraggableWindow = ({ id, children, className = '', style }: Draggab
   }
 
   return (
-    <div
-      ref={setNodeRef}
-      className={`window ${isFocused ? 'focused' : ''} ${className}`}
-      style={windowStyle}
-      onMouseDown={handleFocus}
-      onTouchStart={handleFocus}
-      {...attributes}
-      {...listeners}
+    <DraggableComponent
+      nodeRef={nodeRef}
+      position={position}
+      onDrag={handleDrag}
+      onStop={handleDrag}
+      handle=".title-bar"
+      bounds="parent"
     >
-      {children}
-    </div>
+      <div
+        ref={nodeRef}
+        className={`window ${isFocused ? 'focused' : ''} ${className}`}
+        style={windowStyle}
+        onMouseDown={handleFocus}
+        onTouchStart={handleFocus}
+      >
+        {titleBarChild}
+        {otherChildren}
+      </div>
+    </DraggableComponent>
   )
 }

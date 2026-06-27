@@ -12,5 +12,17 @@ export default defineConfig({
     emptyOutDir: true
   },
   // Ensure the assets are served correctly
-  assetsInclude: ['**/*.jpg', '**/*.gif', '**/*.png']
+  assetsInclude: ['**/*.jpg', '**/*.gif', '**/*.png'],
+  // Add Node.js polyfills for browser compatibility
+  define: {
+    global: 'globalThis',
+  },
+  resolve: {
+    alias: {
+      buffer: 'buffer',
+    },
+  },
+  optimizeDeps: {
+    include: ['buffer'],
+  },
 })
