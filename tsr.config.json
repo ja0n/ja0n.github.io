@@ -1,0 +1,7 @@
+{
+  "routesDirectory": "./src/routes",
+  "generatedRouteTree": "./src/react-router-root.tsx",
+  "experimental": {
+    "codeSplitting": true
+  }
+}
