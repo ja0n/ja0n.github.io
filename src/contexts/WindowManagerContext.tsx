@@ -63,6 +63,13 @@ export const WindowManagerProvider = ({ children }: { children: ReactNode }) => 
       zIndex: 6,
       isMinimized: false,
       isFocused: false
+    },
+    {
+      id: 'blog-list',
+      position: { x: 200, y: 100 },
+      zIndex: 7,
+      isMinimized: false,
+      isFocused: false
     }
   ])
 

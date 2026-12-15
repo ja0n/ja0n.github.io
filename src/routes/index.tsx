@@ -5,6 +5,7 @@ import { FunExeWindow } from '../components/windows/FunExeWindow'
 import { DailyRoutineWindow } from '../components/windows/DailyRoutineWindow'
 import { MyWorldWindow } from '../components/windows/MyWorldWindow'
 import { RotatingGlobeWindow } from '../components/windows/RotatingGlobeWindow'
+import { BlogList } from '../blog/components/BlogList'
 import { Navigation } from '../components/Navigation'
 
 export const Route = createFileRoute('/')({
@@ -21,6 +22,7 @@ function Index() {
       <DailyRoutineWindow />
       <MyWorldWindow />
       <RotatingGlobeWindow />
+      <BlogList />
     </div>
   )
 }

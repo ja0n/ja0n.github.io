@@ -15,7 +15,9 @@ import { Route as MyWorldRouteImport } from './routes/my-world'
 import { Route as FunWizardRouteImport } from './routes/fun-wizard'
 import { Route as FunExeRouteImport } from './routes/fun-exe'
 import { Route as DailyRoutineRouteImport } from './routes/daily-routine'
+import { Route as BlogRouteImport } from './routes/blog'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as PostsSlugRouteImport } from './routes/posts.$slug'
 
 const VibeCheckRoute = VibeCheckRouteImport.update({
   id: '/vibe-check',
@@ -47,78 +49,102 @@ const DailyRoutineRoute = DailyRoutineRouteImport.update({
   path: '/daily-routine',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogRoute = BlogRouteImport.update({
+  id: '/blog',
+  path: '/blog',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PostsSlugRoute = PostsSlugRouteImport.update({
+  id: '/posts/$slug',
+  path: '/posts/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/blog': typeof BlogRoute
   '/daily-routine': typeof DailyRoutineRoute
   '/fun-exe': typeof FunExeRoute
   '/fun-wizard': typeof FunWizardRoute
   '/my-world': typeof MyWorldRoute
   '/rotating-globe': typeof RotatingGlobeRoute
   '/vibe-check': typeof VibeCheckRoute
+  '/posts/$slug': typeof PostsSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/blog': typeof BlogRoute
   '/daily-routine': typeof DailyRoutineRoute
   '/fun-exe': typeof FunExeRoute
   '/fun-wizard': typeof FunWizardRoute
   '/my-world': typeof MyWorldRoute
   '/rotating-globe': typeof RotatingGlobeRoute
   '/vibe-check': typeof VibeCheckRoute
+  '/posts/$slug': typeof PostsSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/blog': typeof BlogRoute
   '/daily-routine': typeof DailyRoutineRoute
   '/fun-exe': typeof FunExeRoute
   '/fun-wizard': typeof FunWizardRoute
   '/my-world': typeof MyWorldRoute
   '/rotating-globe': typeof RotatingGlobeRoute
   '/vibe-check': typeof VibeCheckRoute
+  '/posts/$slug': typeof PostsSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/blog'
     | '/daily-routine'
     | '/fun-exe'
     | '/fun-wizard'
     | '/my-world'
     | '/rotating-globe'
     | '/vibe-check'
+    | '/posts/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/blog'
     | '/daily-routine'
     | '/fun-exe'
     | '/fun-wizard'
     | '/my-world'
     | '/rotating-globe'
     | '/vibe-check'
+    | '/posts/$slug'
   id:
     | '__root__'
     | '/'
+    | '/blog'
     | '/daily-routine'
     | '/fun-exe'
     | '/fun-wizard'
     | '/my-world'
     | '/rotating-globe'
     | '/vibe-check'
+    | '/posts/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BlogRoute: typeof BlogRoute
   DailyRoutineRoute: typeof DailyRoutineRoute
   FunExeRoute: typeof FunExeRoute
   FunWizardRoute: typeof FunWizardRoute
   MyWorldRoute: typeof MyWorldRoute
   RotatingGlobeRoute: typeof RotatingGlobeRoute
   VibeCheckRoute: typeof VibeCheckRoute
+  PostsSlugRoute: typeof PostsSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -165,6 +191,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DailyRoutineRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog': {
+      id: '/blog'
+      path: '/blog'
+      fullPath: '/blog'
+      preLoaderRoute: typeof BlogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -172,17 +205,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/posts/$slug': {
+      id: '/posts/$slug'
+      path: '/posts/$slug'
+      fullPath: '/posts/$slug'
+      preLoaderRoute: typeof PostsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BlogRoute: BlogRoute,
   DailyRoutineRoute: DailyRoutineRoute,
   FunExeRoute: FunExeRoute,
   FunWizardRoute: FunWizardRoute,
   MyWorldRoute: MyWorldRoute,
   RotatingGlobeRoute: RotatingGlobeRoute,
   VibeCheckRoute: VibeCheckRoute,
+  PostsSlugRoute: PostsSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

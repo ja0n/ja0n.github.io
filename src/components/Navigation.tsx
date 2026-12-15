@@ -49,6 +49,11 @@ export const Navigation = () => {
               <i className="hn hn-globe" /> Rotating Globe
             </Link>
           </li>
+          <li role="option">
+            <Link to="/blog" style={{ color: 'inherit', textDecoration: 'none' }}>
+              <i className="hn hn-notebook" /> Blog
+            </Link>
+          </li>
         </menu>
       </div>
     </div>
