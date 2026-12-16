@@ -1,21 +1,24 @@
+import { useState } from 'react'
+import { useWindowManager } from '../../contexts/WindowManagerContext'
+import { splash } from '../../ripples'
 import { DraggableWindow } from '../DraggableWindow'
 
 export const VibeCheckWindow = () => {
+  const { dispatch } = useWindowManager()
+  const [isVibing, setIsVibing] = useState(false)
+
+  const confirmVibe = () => {
+    setIsVibing(true)
+    splash()
+  }
+
   return (
-    <DraggableWindow id="vibe-check" style={{ width: '250px' }}>
-      <div className="title-bar">
-        <div className="title-bar-text">Vibe Check</div>
-        <div className="title-bar-controls">
-          <button aria-label="Minimize"></button>
-          <button aria-label="Maximize"></button>
-          <button aria-label="Close"></button>
-        </div>
-      </div>
+    <DraggableWindow id="vibe-check">
       <div className="window-body">
-        <p>Are you vibing?</p>
-        <section className="field-row" style={{ justifyContent: 'flex-end' }}>
-          <button>Yup</button>
-          <button>Nope</button>
+        <p aria-live="polite">{isVibing ? 'Nice.' : 'Are you vibing?'}</p>
+        <section className="field-row actions">
+          <button type="button" onClick={confirmVibe}>Yup</button>
+          <button type="button" onClick={() => dispatch({ type: 'open', id: 'daily-routine' })}>Nope</button>
         </section>
       </div>
     </DraggableWindow>

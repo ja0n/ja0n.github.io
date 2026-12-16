@@ -1,16 +1,16 @@
-import { createFileRoute } from '@tanstack/react-router';
-import { BlogPostContent } from '../blog/components/BlogPostContent';
+import { useEffect } from 'react'
+import { createFileRoute } from '@tanstack/react-router'
+import { useWindowManager } from '../contexts/WindowManagerContext'
 
 export const Route = createFileRoute('/posts/$slug')({
-  component: BlogPostPage,
-});
+  component: OpenPost,
+})
 
-function BlogPostPage() {
-  return (
-    <div className="blog-post-page">
-      <div className="blog-post-container">
-        <BlogPostContent />
-      </div>
-    </div>
-  );
+function OpenPost() {
+  const { slug } = Route.useParams()
+  const { dispatch } = useWindowManager()
+
+  useEffect(() => dispatch({ type: 'open', id: 'post' }), [slug, dispatch])
+
+  return null
 }

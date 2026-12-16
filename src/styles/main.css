@@ -1,67 +1,261 @@
-/* Custom styles migrated from css/styles.css */
 body {
   margin: 0;
-  padding: 0;
-  background-image: url('/assets/bg.jpg');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  min-height: 100vh;
-  height: 100vh;
-  font-family: 'MS Sans Serif', 'Segoe UI', Tahoma, sans-serif;
-  display: flex;
-  justify-content: center;
+  background: #008080;
 }
 
-#root {
-  width: 100%;
-  min-height: 100vh;
-  position: relative;
-  /* margin: 32px; */
+.desktop {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  --taskbar-height: 28px;
+}
+
+.wallpaper {
+  position: absolute;
+  inset: 0;
+  /* The ripples canvas sits at z-index -1 inside this element */
+  isolation: isolate;
+  background: #008080 center / cover no-repeat;
+}
+
+.wallpaper.bliss {
+  background-image: url('/assets/bg.jpg');
+}
+
+/* Lets the mouse reach the water between windows */
+.desktop-area {
+  position: absolute;
+  inset: 0 0 var(--taskbar-height);
+  isolation: isolate;
+  pointer-events: none;
+}
+
+.desktop-area > * {
+  pointer-events: auto;
+}
+
+.window p:first-child {
+  margin-top: 0;
+}
+
+.actions {
+  justify-content: flex-end;
+}
+
+button:focus-visible,
+a:focus-visible,
+[role='tab']:focus-visible,
+.title-bar-controls button:focus-visible {
+  outline: 1px dotted #000000;
+  outline-offset: -3px;
+}
+
+.desktop-icons {
+  position: absolute;
+  top: 12px;
+  left: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.desktop-icons a {
   display: flex;
   flex-direction: column;
   align-items: center;
-  height: 60vh;
-  min-width: 500px;
-  /* max-width: 60vw; */
+  gap: 4px;
+  width: 80px;
+  padding: 4px 0;
+  color: #ffffff;
+  font: 11px 'Pixelated MS Sans Serif', Arial;
+  -webkit-font-smoothing: none;
+  text-align: center;
+  text-decoration: none;
+  text-shadow: 1px 1px 0 #000000, 0 0 3px #000000;
+}
+
+.desktop-icons .hn {
+  font-size: 32px;
+  line-height: 1;
+}
+
+.desktop-icons span {
+  padding: 1px 3px;
+}
+
+.desktop-icons a:hover span,
+.desktop-icons a:focus-visible span {
+  background: #000080;
+}
+
+.desktop-icons a:focus-visible {
+  outline: 1px dotted #ffffff;
+}
+
+.desktop-window {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  max-height: 88dvh;
+  outline: none;
+}
+
+.desktop-window > .window-body {
+  min-height: 0;
+  overflow: auto;
+}
+
+.desktop-window .title-bar {
+  flex: none;
+  user-select: none;
+}
+
+.desktop-window.full-screen {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+}
+
+.desktop-window.full-screen > .window-body {
+  flex: 1;
+}
+
+.title-bar-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.error-dialog {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  z-index: 1000;
+  box-sizing: border-box;
+  width: min(340px, calc(100% - 24px));
+  transform: translate(-50%, -50%);
+}
+
+.error-dialog .window-body {
+  text-align: right;
+}
+
+.error-dialog p {
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+.link-button {
+  display: inline-block;
+  padding: 6px 12px;
+  color: #000000;
+  text-decoration: none;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #ffffff, inset -2px -2px grey, inset 2px 2px #dfdfdf;
+}
+
+.document {
+  margin: 0;
+  padding: 12px 14px;
+  background: #ffffff;
+  color: #000000;
+  box-shadow: inset -1px -1px #ffffff, inset 1px 1px grey, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a;
+  font: 13px/1.6 Verdana, Geneva, 'DejaVu Sans', sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.document > :first-child {
+  margin-top: 0;
+}
+
+.document > :last-child {
+  margin-bottom: 0;
+}
+
+.document p,
+.document ul,
+.document ol {
+  max-width: 70ch;
+}
+
+.document :is(h1, h2, h3) {
+  margin: 0 0 4px;
+  color: #000080;
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.document li p {
+  margin: 4px 0;
+}
+
+.my-world {
+  display: flex;
+  flex-direction: column;
+}
+
+.my-world [role='tablist'] {
+  flex: none;
+  flex-wrap: wrap;
+}
+
+.my-world [role='tab'] {
+  padding: 6px;
+  cursor: default;
+}
+
+.my-world [role='tabpanel'] {
+  flex: none;
+  height: 340px;
+  box-sizing: border-box;
+  overflow: auto;
+}
+
+.full-screen .my-world [role='tabpanel'] {
+  flex: 1;
+  height: auto;
 }
 
 .youtube-video {
-  aspect-ratio: 16 / 9;
+  display: block;
   width: 100%;
+  max-width: 720px;
+  aspect-ratio: 16 / 9;
+  margin-top: 8px;
+  border: 0;
 }
 
-.box {
-  background: white;
-  vertical-align: middle;
-  padding: 100px;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
-}
-
-.disable {
-  position: fixed;
-  bottom: 0;
-  right: 0;
-}
-
-.filter-black {
-  filter: url(#remove-black) drop-shadow(rgba(0, 0, 0, 0.5) 0px 0px 1px);
-  color: black;
+.control-panel-ripples {
+  margin: 14px 0;
 }
 
 pre.camouflage {
   background: none;
   box-shadow: none;
+  padding-bottom: 6px;
 }
 
-.awesome-box {
-  position: relative;
-  background: transparent;
+.globe {
+  display: block;
+  margin: 0 auto;
 }
 
-.awesome-box .window:first-child {
-  padding-bottom: 0px;
+.filter-black {
+  filter: url(#remove-black) drop-shadow(rgba(0, 0, 0, 0.5) 0 0 1px);
+  color: #000000;
+}
+
+.awesome-box > .window:first-child {
+  padding-bottom: 0;
+}
+
+.awesome-box > .window.filter-black {
+  margin-top: -1px;
+  margin-right: -1px;
+  border: 1px solid transparent;
+  border-top: 0;
 }
 
 .awesome-box .window-body {
@@ -69,32 +263,149 @@ pre.camouflage {
   text-align: center;
 }
 
-.awesome-box .window.filter-black {
-  margin-top: -1px;
-  border: 1px solid transparent;
-  margin-right: -1px;
-  border-top: 0;
-}
-
-.awesome-box .window-body h5,
-.awesome-box .window-body p {
-  text-shadow: rgb(209, 87, 158) -2px 0px 2px, rgb(209, 87, 158) 0px -2px 2px, rgb(239, 241, 243) 2px 0px 2px, rgb(239, 241, 243) 0px 2px 2px;
-}
-
-.awesome-box .window-body h5 {
-  font-size: 120px;
+.awesome-box h5,
+.awesome-box p {
   margin: 0;
   line-height: 1.2;
+  text-shadow: rgb(209, 87, 158) -2px 0 2px, rgb(209, 87, 158) 0 -2px 2px, rgb(239, 241, 243) 2px 0 2px, rgb(239, 241, 243) 0 2px 2px;
 }
 
-.awesome-box .window-body p {
-  margin: 0;
+.awesome-box h5 {
+  font-size: 120px;
+}
+
+.awesome-box p {
   font-size: 46px;
   letter-spacing: 4px;
-  line-height: 1.2;
 }
 
-/* Focused window styling */
-.window.focused {
-  box-shadow: 0 0 8px rgba(0, 100, 255, 0.3);
+.taskbar {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  gap: 4px;
+  box-sizing: border-box;
+  height: var(--taskbar-height);
+  padding: 3px 2px 2px;
+  background: #c0c0c0;
+  box-shadow: inset 0 1px #ffffff;
+  font: 11px 'Pixelated MS Sans Serif', Arial;
+  -webkit-font-smoothing: none;
+}
+
+.taskbar button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 0 6px;
+}
+
+.taskbar button.pressed {
+  box-shadow: inset -1px -1px #ffffff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px grey;
+}
+
+.start-button {
+  font-weight: 700;
+}
+
+.taskbar-windows {
+  display: flex;
+  flex: 1;
+  gap: 3px;
+  min-width: 0;
+}
+
+.taskbar-windows button {
+  flex: 0 1 150px;
+}
+
+.taskbar-windows span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.taskbar-clock {
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  white-space: nowrap;
+}
+
+.start-menu {
+  position: absolute;
+  bottom: var(--taskbar-height);
+  left: 2px;
+  display: flex;
+  min-width: 210px;
+}
+
+.start-menu-banner {
+  padding: 8px 3px;
+  background: linear-gradient(#1084d0, #000080);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.start-menu-items {
+  flex: 1;
+}
+
+.start-menu a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  color: #000000;
+  text-decoration: none;
+}
+
+.start-menu .hn {
+  font-size: 16px;
+}
+
+.start-menu a:hover,
+.start-menu a:focus-visible {
+  background: #000080;
+  color: #ffffff;
+}
+
+.start-menu hr {
+  margin: 3px 2px;
+  border: 0;
+  border-top: 1px solid grey;
+  border-bottom: 1px solid #ffffff;
+}
+
+@media (max-width: 767px) {
+  .desktop-icons {
+    right: 8px;
+    flex-flow: row wrap;
+    gap: 16px 8px;
+  }
+
+  .taskbar-windows span {
+    display: none;
+  }
+
+  .taskbar-windows button {
+    flex: 0 1 36px;
+    justify-content: center;
+  }
+
+  .awesome-box.full-screen {
+    height: auto;
+  }
+
+  .awesome-box h5 {
+    font-size: 96px;
+  }
+
+  .awesome-box p {
+    font-size: 34px;
+  }
 }

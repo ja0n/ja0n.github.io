@@ -6,8 +6,9 @@ import rehypeRaw from 'rehype-raw';
 import rehypeHighlight from 'rehype-highlight';
 import rehypeStringify from 'rehype-stringify';
 import matter from 'gray-matter';
+import type { MarkdownDocument } from '../types';
 
-export async function processMarkdown(content: string) {
+export async function processMarkdown(content: string): Promise<MarkdownDocument> {
   const { data, content: markdownContent } = matter(content);
 
   const processedContent = await unified()
@@ -21,11 +22,12 @@ export async function processMarkdown(content: string) {
 
   return {
     frontmatter: data,
-    content: String(processedContent)
+    content: String(processedContent),
+    readingTime: calculateReadingTime(markdownContent)
   };
 }
 
-export function calculateReadingTime(content: string): number {
+function calculateReadingTime(content: string): number {
   const wordsPerMinute = 200;
   const words = content.trim().split(/\s+/).length;
   return Math.ceil(words / wordsPerMinute);

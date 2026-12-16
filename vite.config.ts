@@ -1,28 +1,17 @@
-import { defineConfig } from 'vite'
+import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
+import { processMarkdown } from './src/blog/utils/markdownProcessor'
+
+// Parsing at build time keeps the markdown toolchain out of the browser bundle
+const markdown: Plugin = {
+  name: 'markdown',
+  enforce: 'pre',
+  async transform(source, id) {
+    if (!id.endsWith('.md')) return
+    return { code: `export default ${JSON.stringify(await processMarkdown(source))}`, map: null }
+  },
+}
 
 export default defineConfig({
-  plugins: [react()],
-  base: '/', // GitHub Pages compatibility
-  server: {
-    port: 5173
-  },
-  build: {
-    outDir: 'dist',
-    emptyOutDir: true
-  },
-  // Ensure the assets are served correctly
-  assetsInclude: ['**/*.jpg', '**/*.gif', '**/*.png'],
-  // Add Node.js polyfills for browser compatibility
-  define: {
-    global: 'globalThis',
-  },
-  resolve: {
-    alias: {
-      buffer: 'buffer',
-    },
-  },
-  optimizeDeps: {
-    include: ['buffer'],
-  },
+  plugins: [markdown, react()],
 })

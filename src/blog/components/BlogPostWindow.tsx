@@ -1,74 +1,40 @@
-import { DraggableWindow } from '../../components/DraggableWindow';
+import { useRef } from 'react';
 import { useParams } from '@tanstack/react-router';
-import { useEffect, useState } from 'react';
+import { DraggableWindow } from '../../components/DraggableWindow';
+import { WindowLink } from '../../components/WindowLink';
 import { getPostBySlug } from '../utils/postLoader';
-import type { BlogPost } from '../types';
-import { Link } from '@tanstack/react-router';
 import '../styles.css';
 
 export const BlogPostWindow = () => {
-  const { slug } = useParams({ from: '/posts/$slug' });
-  const [post, setPost] = useState<BlogPost | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const { slug } = useParams({ strict: false });
 
-  useEffect(() => {
-    if (slug) {
-      getPostBySlug(slug).then(setPost).finally(() => setIsLoading(false));
-    }
-  }, [slug]);
-
-  if (isLoading) {
-    return (
-      <div className="window" style={{ width: '600px', position: 'absolute', left: '150px', top: '50px' }}>
-        <div className="title-bar">
-          <div className="title-bar-text">Loading...</div>
-        </div>
-      </div>
-    );
-  }
+  // Opening another window changes the URL; keep showing the post that was being read
+  const lastSlug = useRef(slug);
+  if (slug) lastSlug.current = slug;
+  const post = getPostBySlug(lastSlug.current ?? '');
 
   if (!post) {
     return (
-      <div className="window" style={{ width: '600px', position: 'absolute', left: '150px', top: '50px' }}>
-        <div className="title-bar">
-          <div className="title-bar-text">Post Not Found</div>
-        </div>
+      <DraggableWindow id="post" title="Post not found">
         <div className="window-body">
-          <p>The requested blog post could not be found.</p>
-          <Link to="/blog" style={{ color: 'inherit' }}>← Back to Blog</Link>
+          <p>There is no post at this address. <WindowLink id="blog">See all posts</WindowLink></p>
         </div>
-      </div>
+      </DraggableWindow>
     );
   }
 
   return (
-    <DraggableWindow id={`blog-${post.slug}`} style={{ width: '700px' }}>
-      <div className="title-bar">
-        <div className="title-bar-text">{post.title}</div>
-        <div className="title-bar-controls">
-          <button aria-label="Minimize"></button>
-          <button aria-label="Maximize"></button>
-          <button aria-label="Close"></button>
-        </div>
-      </div>
-      <div className="window-body" style={{ maxHeight: '80vh', overflowY: 'auto' }}>
-        <div className="blog-post">
-          <div className="blog-post-header">
-            <h1>{post.title}</h1>
-            <div className="blog-meta">
-              <span>By {post.author}</span>
-              <span>{post.date}</span>
-              <span>{post.readingTime} min read</span>
-            </div>
-            <div className="blog-tags">
-              {post.tags.map(tag => `#${tag}`).join(' ')}
-            </div>
-          </div>
-          <div
-            className="blog-content"
-            dangerouslySetInnerHTML={{ __html: post.content }}
-          />
-        </div>
+    <DraggableWindow id="post" title={post.title}>
+      <div className="window-body">
+        <article className="document blog-post">
+          <h1>{post.title}</h1>
+          <p className="blog-meta">
+            <time>{post.date}</time>
+            <span>{post.readingTime} min read</span>
+            <span>{post.tags.map(tag => `#${tag}`).join(' ')}</span>
+          </p>
+          <div dangerouslySetInnerHTML={{ __html: post.content }} />
+        </article>
       </div>
     </DraggableWindow>
   );

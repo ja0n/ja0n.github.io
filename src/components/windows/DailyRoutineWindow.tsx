@@ -2,10 +2,7 @@ import { DraggableWindow } from '../DraggableWindow'
 
 export const DailyRoutineWindow = () => {
   return (
-    <DraggableWindow id="daily-routine" style={{ width: '320px' }}>
-      <div className="title-bar">
-        <div className="title-bar-text">Daily Routine</div>
-      </div>
+    <DraggableWindow id="daily-routine">
       <div className="window-body">
         <p>There are so many possibilities, let's start with the basics:</p>
         <ul>

@@ -9,49 +9,13 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as VibeCheckRouteImport } from './routes/vibe-check'
-import { Route as RotatingGlobeRouteImport } from './routes/rotating-globe'
-import { Route as MyWorldRouteImport } from './routes/my-world'
-import { Route as FunWizardRouteImport } from './routes/fun-wizard'
-import { Route as FunExeRouteImport } from './routes/fun-exe'
-import { Route as DailyRoutineRouteImport } from './routes/daily-routine'
-import { Route as BlogRouteImport } from './routes/blog'
+import { Route as WindowIdRouteImport } from './routes/$windowId'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as PostsSlugRouteImport } from './routes/posts.$slug'
 
-const VibeCheckRoute = VibeCheckRouteImport.update({
-  id: '/vibe-check',
-  path: '/vibe-check',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RotatingGlobeRoute = RotatingGlobeRouteImport.update({
-  id: '/rotating-globe',
-  path: '/rotating-globe',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MyWorldRoute = MyWorldRouteImport.update({
-  id: '/my-world',
-  path: '/my-world',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FunWizardRoute = FunWizardRouteImport.update({
-  id: '/fun-wizard',
-  path: '/fun-wizard',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FunExeRoute = FunExeRouteImport.update({
-  id: '/fun-exe',
-  path: '/fun-exe',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DailyRoutineRoute = DailyRoutineRouteImport.update({
-  id: '/daily-routine',
-  path: '/daily-routine',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BlogRoute = BlogRouteImport.update({
-  id: '/blog',
-  path: '/blog',
+const WindowIdRoute = WindowIdRouteImport.update({
+  id: '/$windowId',
+  path: '/$windowId',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -67,135 +31,41 @@ const PostsSlugRoute = PostsSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/blog': typeof BlogRoute
-  '/daily-routine': typeof DailyRoutineRoute
-  '/fun-exe': typeof FunExeRoute
-  '/fun-wizard': typeof FunWizardRoute
-  '/my-world': typeof MyWorldRoute
-  '/rotating-globe': typeof RotatingGlobeRoute
-  '/vibe-check': typeof VibeCheckRoute
+  '/$windowId': typeof WindowIdRoute
   '/posts/$slug': typeof PostsSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/blog': typeof BlogRoute
-  '/daily-routine': typeof DailyRoutineRoute
-  '/fun-exe': typeof FunExeRoute
-  '/fun-wizard': typeof FunWizardRoute
-  '/my-world': typeof MyWorldRoute
-  '/rotating-globe': typeof RotatingGlobeRoute
-  '/vibe-check': typeof VibeCheckRoute
+  '/$windowId': typeof WindowIdRoute
   '/posts/$slug': typeof PostsSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/blog': typeof BlogRoute
-  '/daily-routine': typeof DailyRoutineRoute
-  '/fun-exe': typeof FunExeRoute
-  '/fun-wizard': typeof FunWizardRoute
-  '/my-world': typeof MyWorldRoute
-  '/rotating-globe': typeof RotatingGlobeRoute
-  '/vibe-check': typeof VibeCheckRoute
+  '/$windowId': typeof WindowIdRoute
   '/posts/$slug': typeof PostsSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    | '/'
-    | '/blog'
-    | '/daily-routine'
-    | '/fun-exe'
-    | '/fun-wizard'
-    | '/my-world'
-    | '/rotating-globe'
-    | '/vibe-check'
-    | '/posts/$slug'
+  fullPaths: '/' | '/$windowId' | '/posts/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/'
-    | '/blog'
-    | '/daily-routine'
-    | '/fun-exe'
-    | '/fun-wizard'
-    | '/my-world'
-    | '/rotating-globe'
-    | '/vibe-check'
-    | '/posts/$slug'
-  id:
-    | '__root__'
-    | '/'
-    | '/blog'
-    | '/daily-routine'
-    | '/fun-exe'
-    | '/fun-wizard'
-    | '/my-world'
-    | '/rotating-globe'
-    | '/vibe-check'
-    | '/posts/$slug'
+  to: '/' | '/$windowId' | '/posts/$slug'
+  id: '__root__' | '/' | '/$windowId' | '/posts/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  BlogRoute: typeof BlogRoute
-  DailyRoutineRoute: typeof DailyRoutineRoute
-  FunExeRoute: typeof FunExeRoute
-  FunWizardRoute: typeof FunWizardRoute
-  MyWorldRoute: typeof MyWorldRoute
-  RotatingGlobeRoute: typeof RotatingGlobeRoute
-  VibeCheckRoute: typeof VibeCheckRoute
+  WindowIdRoute: typeof WindowIdRoute
   PostsSlugRoute: typeof PostsSlugRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/vibe-check': {
-      id: '/vibe-check'
-      path: '/vibe-check'
-      fullPath: '/vibe-check'
-      preLoaderRoute: typeof VibeCheckRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/rotating-globe': {
-      id: '/rotating-globe'
-      path: '/rotating-globe'
-      fullPath: '/rotating-globe'
-      preLoaderRoute: typeof RotatingGlobeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/my-world': {
-      id: '/my-world'
-      path: '/my-world'
-      fullPath: '/my-world'
-      preLoaderRoute: typeof MyWorldRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/fun-wizard': {
-      id: '/fun-wizard'
-      path: '/fun-wizard'
-      fullPath: '/fun-wizard'
-      preLoaderRoute: typeof FunWizardRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/fun-exe': {
-      id: '/fun-exe'
-      path: '/fun-exe'
-      fullPath: '/fun-exe'
-      preLoaderRoute: typeof FunExeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/daily-routine': {
-      id: '/daily-routine'
-      path: '/daily-routine'
-      fullPath: '/daily-routine'
-      preLoaderRoute: typeof DailyRoutineRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog': {
-      id: '/blog'
-      path: '/blog'
-      fullPath: '/blog'
-      preLoaderRoute: typeof BlogRouteImport
+    '/$windowId': {
+      id: '/$windowId'
+      path: '/$windowId'
+      fullPath: '/$windowId'
+      preLoaderRoute: typeof WindowIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -217,13 +87,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  BlogRoute: BlogRoute,
-  DailyRoutineRoute: DailyRoutineRoute,
-  FunExeRoute: FunExeRoute,
-  FunWizardRoute: FunWizardRoute,
-  MyWorldRoute: MyWorldRoute,
-  RotatingGlobeRoute: RotatingGlobeRoute,
-  VibeCheckRoute: VibeCheckRoute,
+  WindowIdRoute: WindowIdRoute,
   PostsSlugRoute: PostsSlugRoute,
 }
 export const routeTree = rootRouteImport

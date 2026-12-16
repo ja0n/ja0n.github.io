@@ -2,21 +2,11 @@ import { DraggableWindow } from '../DraggableWindow'
 
 export const FunExeWindow = () => {
   return (
-    <DraggableWindow id="fun-exe" className="awesome-box">
-      <div className="title-bar">
-        <div className="title-bar-text">fun.exe</div>
-        <div className="title-bar-controls">
-          <button aria-label="Minimize"></button>
-          <button aria-label="Maximize"></button>
-          <button aria-label="Close"></button>
-        </div>
-      </div>
+    <DraggableWindow id="fun-exe" frameless>
       <div className="window filter-black">
         <div className="window-body">
-          <div>
-            <h5>Uhhh</h5>
-            <p>So much fun !!</p>
-          </div>
+          <h5>Uhhh</h5>
+          <p>So much fun !!</p>
         </div>
       </div>
     </DraggableWindow>

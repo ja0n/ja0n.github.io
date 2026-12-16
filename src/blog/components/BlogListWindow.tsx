@@ -1,38 +1,37 @@
+import { Link } from '@tanstack/react-router';
 import { DraggableWindow } from '../../components/DraggableWindow';
-import { useEffect, useState } from 'react';
+import { useWindowManager } from '../../contexts/WindowManagerContext';
 import { getAllPosts } from '../utils/postLoader';
-import type { BlogPostMetadata } from '../types';
-import { BlogCard } from './BlogCard';
 import '../styles.css';
 
 export const BlogListWindow = () => {
-  const [posts, setPosts] = useState<BlogPostMetadata[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    getAllPosts().then(setPosts).finally(() => setIsLoading(false));
-  }, []);
+  const { dispatch } = useWindowManager();
+  const posts = getAllPosts();
 
   return (
-    <DraggableWindow id="blog-list" style={{ width: '500px' }}>
-      <div className="title-bar">
-        <div className="title-bar-text"><i className="hn hn-notebook" /> My Blog</div>
-        <div className="title-bar-controls">
-          <button aria-label="Minimize"></button>
-          <button aria-label="Maximize"></button>
-          <button aria-label="Close"></button>
-        </div>
-      </div>
-      <div className="window-body" style={{ maxHeight: '70vh', overflowY: 'auto' }}>
-        {isLoading ? (
-          <p>Loading posts...</p>
-        ) : posts.length === 0 ? (
-          <p>No posts yet. Check back soon!</p>
-        ) : (
-          <div className="blog-list">
-            {posts.map(post => <BlogCard key={post.slug} post={post} />)}
-          </div>
-        )}
+    <DraggableWindow id="blog">
+      <div className="window-body">
+        {posts.length === 0 && <p>No posts yet.</p>}
+        <ul className="document blog-list">
+          {posts.map(post => (
+            <li key={post.slug}>
+              <h2>
+                <Link
+                  to="/posts/$slug"
+                  params={{ slug: post.slug }}
+                  onClick={() => dispatch({ type: 'open', id: 'post' })}
+                >
+                  {post.title}
+                </Link>
+              </h2>
+              <p>{post.excerpt}</p>
+              <p className="blog-meta">
+                <time>{post.date}</time>
+                <span>{post.readingTime} min read</span>
+              </p>
+            </li>
+          ))}
+        </ul>
       </div>
     </DraggableWindow>
   );

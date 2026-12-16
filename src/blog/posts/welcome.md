@@ -6,8 +6,6 @@ tags: ["test"]
 author: "ja0n"
 ---
 
-# Testing the blog
-
 This is a quick test to see if the blog system is working correctly.
 
 ## What should happen
