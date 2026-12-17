@@ -5,7 +5,6 @@ import { ControlPanel } from '../ControlPanel'
 import bio from '../../content/bio.md'
 import contact from '../../content/contact.md'
 import interests from '../../content/interests.md'
-import resume from '../../content/resume.md'
 import { projects } from '../../content/projects'
 import type { MarkdownDocument } from '../../blog/types'
 
@@ -45,7 +44,6 @@ const Projects = () => (
 const tabs: { id: string; label: string; content: ReactNode }[] = [
   { id: 'bio', label: 'My computer (bio)', content: <Bio /> },
   { id: 'projects', label: 'Projects', content: <Projects /> },
-  { id: 'resume', label: 'Resume', content: <Document source={resume} /> },
   { id: 'interests', label: 'Interests', content: <Document source={interests} /> },
   { id: 'contact', label: 'Contact', content: <Document source={contact} /> },
   { id: 'control-panel', label: 'Control panel', content: <ControlPanel /> },

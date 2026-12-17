@@ -12,7 +12,7 @@ npm test
 
 ## Edit
 
-- Bio, resume, interests, contact: `src/content/*.md`
+- Bio, interests, contact: `src/content/*.md`
 - Projects: `src/content/projects.ts`
 - Blog: add `src/blog/posts/my-post.md` with `title`, `date`, `excerpt` and `tags` in the frontmatter. The file name becomes the URL, `/posts/my-post`. Do not repeat the title as a heading.
 - Windows: `src/windows.ts`. After adding or renaming a file in `src/routes`, run `npx tsr generate`.
