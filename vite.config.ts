@@ -14,4 +14,6 @@ const markdown: Plugin = {
 
 export default defineConfig({
   plugins: [markdown, react()],
+  // react-draggable reads this while dragging and there is no `process` in the browser
+  define: { 'process.env.DRAGGABLE_DEBUG': 'false' },
 })
