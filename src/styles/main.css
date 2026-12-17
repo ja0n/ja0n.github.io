@@ -243,7 +243,8 @@ pre.camouflage {
 }
 
 .filter-black {
-  filter: url(#remove-black) drop-shadow(rgba(0, 0, 0, 0.5) 0 0 1px);
+  /* Adding drop-shadow here leaves black specks and a doubled frame in Chrome */
+  filter: url(#remove-black);
   color: #000000;
 }
 
