@@ -6,7 +6,6 @@ export interface Project {
   demo?: string
 }
 
-// TODO: confirm driver-cli and the 98.css fork with Jaon, then add them here.
 export const projects: Project[] = [
   {
     name: 'Wirer',
@@ -32,7 +31,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Soul Flame CV',
-    description: 'Sets people on fire, harmlessly. A video filter for files or a live webcam.',
+    description: 'A video filter that wraps people in flames, from a file or a live webcam.',
     tech: 'Python, OpenCV, pygame',
     url: 'https://github.com/ja0n/soul_flame_cv',
   },

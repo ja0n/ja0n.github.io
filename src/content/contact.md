@@ -1,3 +1,2 @@
-- [GitHub](https://github.com/ja0n)
-
-TODO: other links or an email address you want public.
+- GitHub: [github.com/ja0n](https://github.com/ja0n)
+- LinkedIn: [linkedin.com/in/jaon-azevedo](https://www.linkedin.com/in/jaon-azevedo-6096ba21b/)
