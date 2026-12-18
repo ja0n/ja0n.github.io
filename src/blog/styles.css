@@ -105,3 +105,8 @@
 .blog-post td {
   border-bottom: 1px solid #dfdfdf;
 }
+
+.desktop-window:not(.full-screen):has(> .window-body > .blog-post) {
+  max-width: 82vw;
+  max-height: calc(96dvh - var(--taskbar-height));
+}
