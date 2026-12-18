@@ -25,7 +25,8 @@ export const BlogPostWindow = () => {
 
   return (
     <DraggableWindow id="post" title={post.title}>
-      <div className="window-body">
+      {/* Remounts the scroll container so each post starts at the top */}
+      <div key={post.slug} className="window-body">
         <article className="document blog-post">
           <h1>{post.title}</h1>
           <p className="blog-meta">
