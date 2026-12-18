@@ -35,6 +35,7 @@ export const BlogPostWindow = () => {
             <span>{post.tags.map(tag => `#${tag}`).join(' ')}</span>
           </p>
           <div dangerouslySetInnerHTML={{ __html: post.content }} />
+          <p><WindowLink id="blog">All posts</WindowLink></p>
         </article>
       </div>
     </DraggableWindow>
