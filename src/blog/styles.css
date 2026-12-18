@@ -20,21 +20,46 @@
   font-size: 12px;
 }
 
-.blog-post {
+.document .blog-meta {
+  font-size: 13px;
+}
+
+.document.blog-list {
   font-size: 15px;
 }
 
-.blog-post h1 {
+.document.blog-list h2 {
+  font-size: 18px;
+}
+
+/* Two classes to outrank the .document rules in main.css */
+.document.blog-post {
+  padding: 24px max(24px, calc((100% - 66ch) / 2)) 32px;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.document.blog-post h1 {
   font-size: 26px;
 }
 
-.blog-post h2 {
+.document.blog-post h2 {
+  margin: 36px 0 10px;
   font-size: 20px;
-  margin-top: 28px;
 }
 
-.blog-post h3 {
-  font-size: 16px;
+.document.blog-post h3 {
+  margin: 28px 0 8px;
+  font-size: 17px;
+}
+
+.document.blog-post :is(p, ul, ol, pre, table, blockquote) {
+  margin-top: 0;
+  margin-bottom: 1.1em;
+}
+
+.document.blog-post .blog-meta {
+  margin-bottom: 24px;
 }
 
 .blog-post pre {
@@ -42,13 +67,18 @@
   padding: 0;
 }
 
+.blog-post pre code {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
 .blog-post :not(pre) > code {
-  background: #c0c0c0;
+  background: #dfdfdf;
   padding: 1px 4px;
 }
 
 .blog-post blockquote {
-  margin: 16px 0;
+  margin-inline: 0;
   padding-left: 16px;
   border-left: 4px solid #008080;
 }
@@ -61,4 +91,17 @@
   display: block;
   overflow-x: auto;
   font: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: normal;
+}
+
+.blog-post :is(th, td) {
+  height: auto;
+  padding: 4px 8px;
+  vertical-align: top;
+}
+
+.blog-post td {
+  border-bottom: 1px solid #dfdfdf;
 }
