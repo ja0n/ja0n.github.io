@@ -1,11 +1,27 @@
+import { useEffect, useState, type MouseEvent } from 'react';
 import { getAllPosts, getPostBySlug } from '../utils/postLoader';
+import { sketchCode } from '../utils/sketch';
 import { BlogSidebar } from './BlogSidebar';
+import { SketchWindow } from './SketchWindow';
 import '../styles.css';
 
 /** Shows the newest post when there is no slug. */
 export const BlogPage = ({ slug }: { slug?: string }) => {
   const post = slug ? getPostBySlug(slug) : getAllPosts()[0];
   const emptyTitle = slug ? 'Post not found' : 'No posts yet';
+  const [sketch, setSketch] = useState<{ code: string; run: number } | null>(null);
+
+  useEffect(() => setSketch(null), [post?.slug]);
+
+  // The Run buttons are inside the post's HTML, so clicks are caught on its wrapper
+  const runSketch = (event: MouseEvent<HTMLElement>) => {
+    const button = (event.target as HTMLElement).closest('.run-sketch');
+    if (!button) return;
+    const blocks = [...event.currentTarget.querySelectorAll<HTMLElement>('code[data-sketch]')];
+    const index = blocks.findIndex(block => block.parentElement === button.nextElementSibling);
+    const code = sketchCode(blocks.map(block => ({ kind: block.dataset.sketch, code: block.textContent ?? '' })), index);
+    setSketch(previous => ({ code, run: (previous?.run ?? 0) + 1 }));
+  };
 
   return (
     <div className="blog-page">
@@ -24,7 +40,7 @@ export const BlogPage = ({ slug }: { slug?: string }) => {
                   <span>{post.readingTime} min read</span>
                   <span>{post.tags.map(tag => `#${tag}`).join(' ')}</span>
                 </p>
-                <div dangerouslySetInnerHTML={{ __html: post.content }} />
+                <div onClick={runSketch} dangerouslySetInnerHTML={{ __html: post.content }} />
               </>
             ) : (
               slug && <p>There is no post at this address. Pick one from the list.</p>
@@ -32,6 +48,11 @@ export const BlogPage = ({ slug }: { slug?: string }) => {
           </article>
         </div>
       </main>
+      {sketch && (
+        <aside className="blog-widgets">
+          <SketchWindow key={sketch.run} code={sketch.code} onClose={() => setSketch(null)} />
+        </aside>
+      )}
     </div>
   );
 };

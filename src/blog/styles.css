@@ -53,6 +53,34 @@ html:has(.blog-page) {
   .blog-sidebar {
     width: 260px;
   }
+
+  .blog-page .blog-widgets {
+    position: sticky;
+    inset: 12px auto auto;
+    width: auto;
+    max-width: 440px;
+  }
+}
+
+/* Floats over the post when there is no right column */
+.blog-widgets {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  z-index: 1;
+  width: 260px;
+}
+
+.blog-widgets iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border: 0;
+}
+
+.blog-post .run-sketch {
+  display: block;
+  margin: 0 0 6px auto;
 }
 
 .blog-sidebar {
