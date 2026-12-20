@@ -1,4 +1,4 @@
-@import 'highlight.js/styles/github-dark.css';
+@import 'highlight.js/styles/github.css';
 
 .blog-list,
 .project-list {
@@ -24,8 +24,16 @@
   font-size: 13px;
 }
 
+.document:is(.blog-list, .blog-post) {
+  font-family: Georgia, 'DejaVu Serif', serif;
+}
+
+.document:is(.blog-list, .blog-post) :is(h1, h2, h3, table, .blog-meta) {
+  font-family: Verdana, Geneva, 'DejaVu Sans', sans-serif;
+}
+
 .document.blog-list {
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .document.blog-list h2 {
@@ -34,8 +42,8 @@
 
 /* Two classes to outrank the .document rules in main.css */
 .document.blog-post {
-  padding: 24px max(24px, calc((100% - 66ch) / 2)) 32px;
-  font-size: 16px;
+  padding: 24px max(24px, calc((100% - 60ch) / 2)) 32px;
+  font-size: 18px;
   line-height: 1.65;
 }
 
@@ -65,6 +73,8 @@
 .blog-post pre {
   overflow-x: auto;
   padding: 0;
+  border: 1px solid #c0c0c0;
+  box-shadow: none;
 }
 
 .blog-post pre code {
@@ -72,9 +82,15 @@
   line-height: 1.5;
 }
 
+/* The theme's orange is too faint on white */
+.blog-post .hljs-built_in {
+  color: #953800;
+}
+
 .blog-post :not(pre) > code {
-  background: #dfdfdf;
+  background: #eeeeee;
   padding: 1px 4px;
+  font-size: 0.85em;
 }
 
 .blog-post blockquote {
@@ -90,7 +106,6 @@
 .blog-post table {
   display: block;
   overflow-x: auto;
-  font: inherit;
   font-size: 14px;
   line-height: 1.5;
   white-space: normal;
@@ -100,6 +115,13 @@
   height: auto;
   padding: 4px 8px;
   vertical-align: top;
+}
+
+.document.blog-post th {
+  background: none;
+  border-bottom: 2px solid #000080;
+  box-shadow: none;
+  font-weight: 700;
 }
 
 .blog-post td {
