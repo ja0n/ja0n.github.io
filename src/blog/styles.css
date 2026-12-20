@@ -1,11 +1,9 @@
 @import 'highlight.js/styles/github.css';
 
-.blog-list,
 .project-list {
   list-style: none;
 }
 
-.blog-list li + li,
 .project-list li + li {
   margin-top: 16px;
   padding-top: 16px;
@@ -24,25 +22,81 @@
   font-size: 13px;
 }
 
-.document:is(.blog-list, .blog-post) {
+.document.blog-post {
   font-family: Georgia, 'DejaVu Serif', serif;
 }
 
-.document:is(.blog-list, .blog-post) :is(h1, h2, h3, table, .blog-meta) {
+.document.blog-post :is(h1, h2, h3, table, .blog-meta) {
   font-family: Verdana, Geneva, 'DejaVu Sans', sans-serif;
 }
 
-.document.blog-list {
-  font-size: 16px;
+/* Keeps the layout still when switching between long and short posts */
+html:has(.blog-page) {
+  overflow-y: scroll;
 }
 
-.document.blog-list h2 {
-  font-size: 18px;
+.blog-page {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 860px);
+  justify-content: center;
+  align-items: start;
+  gap: 12px;
+  padding: 12px;
+}
+
+/* Equal side columns keep the post centered on the page */
+@media (min-width: 1280px) {
+  .blog-page {
+    grid-template-columns: minmax(260px, 1fr) minmax(0, 860px) minmax(260px, 1fr);
+  }
+
+  .blog-sidebar {
+    width: 260px;
+  }
+}
+
+.blog-sidebar {
+  position: sticky;
+  top: 12px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  max-height: calc(100dvh - 24px);
+}
+
+.blog-sidebar .window-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+
+.blog-sidebar .link-button {
+  text-align: center;
+}
+
+.blog-sidebar .tree-view {
+  overflow-y: auto;
+}
+
+.blog-sidebar .tree-view a {
+  display: inline-block;
+  padding: 1px 3px;
+}
+
+.blog-sidebar .tree-view a[aria-current] {
+  background: #000080;
+  color: #ffffff;
+}
+
+.blog-sidebar .tree-view a:focus-visible {
+  outline: 1px dotted #ffffff;
+  outline-offset: -2px;
 }
 
 /* Two classes to outrank the .document rules in main.css */
 .document.blog-post {
-  padding: 24px max(24px, calc((100% - 60ch) / 2)) 32px;
+  padding: 32px max(24px, calc((100% - 60ch) / 2)) 48px;
   font-size: 18px;
   line-height: 1.65;
 }
@@ -128,7 +182,26 @@
   border-bottom: 1px solid #dfdfdf;
 }
 
-.desktop-window:not(.full-screen):has(> .window-body > .blog-post) {
-  max-width: 82vw;
-  max-height: calc(96dvh - var(--taskbar-height));
+@media (max-width: 767px) {
+  .blog-page {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .blog-sidebar {
+    position: static;
+  }
+
+  .blog-sidebar .tree-view {
+    max-height: 30dvh;
+  }
+
+  .blog-sidebar .tree-view a {
+    padding-block: 5px;
+  }
+
+  .document.blog-post {
+    padding: 20px 16px 32px;
+  }
 }

@@ -1,6 +1,4 @@
 import { ReactNode, useEffect, useRef } from 'react'
-import { BlogListWindow } from '../blog/components/BlogListWindow'
-import { BlogPostWindow } from '../blog/components/BlogPostWindow'
 import { useSettings } from '../contexts/SettingsContext'
 import { startRipples } from '../ripples'
 import { DesktopIcons } from './DesktopIcons'
@@ -27,8 +25,6 @@ export const Desktop = ({ children }: { children: ReactNode }) => {
       <main className="desktop-area">
         <DesktopIcons />
         <MyWorldWindow />
-        <BlogListWindow />
-        <BlogPostWindow />
         <VibeCheckWindow />
         <FunExeWindow />
         <FunWizardWindow />

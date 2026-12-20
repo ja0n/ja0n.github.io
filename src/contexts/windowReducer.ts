@@ -5,7 +5,6 @@ export interface WindowState {
   isOpen: boolean
   isMinimized: boolean
   isMaximized: boolean
-  opensMaximized: boolean
 }
 
 export type WindowAction =
@@ -23,7 +22,7 @@ export function windowReducer(state: WindowState[], action: WindowAction): Windo
     case 'focus':
       return getFocusedId(state) === action.id ? state : update(() => ({ zIndex: top }))
     case 'close':
-      return update(w => ({ isOpen: false, isMinimized: false, isMaximized: w.opensMaximized }))
+      return update(() => ({ isOpen: false, isMinimized: false, isMaximized: false }))
     case 'minimize':
       return update(() => ({ isMinimized: true }))
     case 'toggleMaximize':

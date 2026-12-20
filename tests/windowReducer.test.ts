@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import { getFocusedId, windowReducer, type WindowState } from '../src/contexts/windowReducer.ts'
 
 const make = (id: string, zIndex: number, isOpen = true): WindowState => ({
-  id, zIndex, isOpen, position: { x: 0, y: 0 }, isMinimized: false, isMaximized: false, opensMaximized: false,
+  id, zIndex, isOpen, position: { x: 0, y: 0 }, isMinimized: false, isMaximized: false,
 })
 const start = [make('a', 1), make('b', 2), make('c', 3, false)]
 const get = (s: WindowState[], id: string) => s.find(w => w.id === id)!
@@ -37,15 +37,6 @@ test('reopening after close is unmaximized and on top', () => {
   s = windowReducer(s, { type: 'open', id: 'a' })
   assert.equal(getFocusedId(s), 'a')
   assert.equal(get(s, 'a').isMaximized, false)
-})
-
-test('a window that opens maximized does so again after restore and close', () => {
-  let s: WindowState[] = [{ ...make('post', 1), isMaximized: true, opensMaximized: true }]
-  s = windowReducer(s, { type: 'toggleMaximize', id: 'post' })
-  assert.equal(get(s, 'post').isMaximized, false)
-  s = windowReducer(s, { type: 'close', id: 'post' })
-  s = windowReducer(s, { type: 'open', id: 'post' })
-  assert.equal(get(s, 'post').isMaximized, true)
 })
 
 test('all windows minimized or closed means no focus', () => {

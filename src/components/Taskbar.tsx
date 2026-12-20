@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from '@tanstack/react-router'
 import { useWindowManager } from '../contexts/WindowManagerContext'
-import { launchableWindows, windowDefs } from '../windows'
+import { windowDefs } from '../windows'
 import { WindowLink } from './WindowLink'
 
 const formatTime = () => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
@@ -54,12 +55,15 @@ const StartMenu = () => {
         <nav className="start-menu window" aria-label="Start menu">
           <div className="start-menu-banner" aria-hidden>0blivion</div>
           <div className="start-menu-items">
-            {launchableWindows.map(({ id, icon, title }) => (
+            {windowDefs.map(({ id, icon, title }) => (
               <WindowLink key={id} id={id} onClick={() => setIsOpen(false)}>
                 <i className={`hn ${icon}`} aria-hidden /> {title}
               </WindowLink>
             ))}
             <hr />
+            <Link to="/blog">
+              <i className="hn hn-notebook" aria-hidden /> Blog
+            </Link>
             <a href="https://github.com/ja0n">
               <i className="hn hn-github" aria-hidden /> GitHub
             </a>

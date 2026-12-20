@@ -9,7 +9,6 @@ import { windowDefs } from '../windows'
 interface DraggableWindowProps {
   id: string
   children: ReactNode
-  title?: string
   /** Leaves out the grey frame, for windows you can see through */
   frameless?: boolean
 }
@@ -17,7 +16,7 @@ interface DraggableWindowProps {
 // :D
 const DraggableComponent = Draggable as any
 
-export const DraggableWindow = ({ id, children, title, frameless }: DraggableWindowProps) => {
+export const DraggableWindow = ({ id, children, frameless }: DraggableWindowProps) => {
   const { windows, focusedId, dispatch } = useWindowManager()
   const { width, height, isMobile } = useViewport()
   const { pathname } = useLocation()
@@ -28,7 +27,6 @@ export const DraggableWindow = ({ id, children, title, frameless }: DraggableWin
   const { position, zIndex, isOpen, isMinimized, isMaximized } = windows.find(w => w.id === id)!
   const isFocused = focusedId === id
   const isFullScreen = isMobile || isMaximized
-  const label = title ?? def.title
 
   useEffect(() => {
     const node = nodeRef.current
@@ -39,12 +37,7 @@ export const DraggableWindow = ({ id, children, title, frameless }: DraggableWin
 
   const close = () => {
     dispatch({ type: 'close', id })
-    if (id === 'post' && pathname.startsWith('/posts/')) {
-      dispatch({ type: 'open', id: 'blog' })
-      navigate({ to: '/$windowId', params: { windowId: 'blog' } })
-    } else if (pathname === `/${id}`) {
-      navigate({ to: '/' })
-    }
+    if (pathname === `/${id}`) navigate({ to: '/' })
   }
 
   const toggleMaximize = () => {
@@ -59,7 +52,7 @@ export const DraggableWindow = ({ id, children, title, frameless }: DraggableWin
 
   const titleBar = (
     <div className={`title-bar ${isFocused ? '' : 'inactive'}`} onDoubleClick={toggleMaximize}>
-      <div className="title-bar-text">{label}</div>
+      <div className="title-bar-text">{def.title}</div>
       <div className="title-bar-controls" onDoubleClick={e => e.stopPropagation()}>
         <button type="button" aria-label="Minimize" onClick={() => dispatch({ type: 'minimize', id })} />
         {!isMobile && (
@@ -83,7 +76,7 @@ export const DraggableWindow = ({ id, children, title, frameless }: DraggableWin
       <div
         ref={nodeRef}
         role="dialog"
-        aria-label={label}
+        aria-label={def.title}
         tabIndex={-1}
         className={`desktop-window ${frameless ? 'awesome-box' : 'window'} ${isFullScreen ? 'full-screen' : ''}`}
         style={{ width: isFullScreen ? undefined : def.width, zIndex, display: isMinimized ? 'none' : undefined }}

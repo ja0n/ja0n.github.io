@@ -9,10 +9,16 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as BlogRouteImport } from './routes/blog'
 import { Route as WindowIdRouteImport } from './routes/$windowId'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as PostsSlugRouteImport } from './routes/posts.$slug'
 
+const BlogRoute = BlogRouteImport.update({
+  id: '/blog',
+  path: '/blog',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WindowIdRoute = WindowIdRouteImport.update({
   id: '/$windowId',
   path: '/$windowId',
@@ -32,35 +38,46 @@ const PostsSlugRoute = PostsSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$windowId': typeof WindowIdRoute
+  '/blog': typeof BlogRoute
   '/posts/$slug': typeof PostsSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$windowId': typeof WindowIdRoute
+  '/blog': typeof BlogRoute
   '/posts/$slug': typeof PostsSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/$windowId': typeof WindowIdRoute
+  '/blog': typeof BlogRoute
   '/posts/$slug': typeof PostsSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/$windowId' | '/posts/$slug'
+  fullPaths: '/' | '/$windowId' | '/blog' | '/posts/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/$windowId' | '/posts/$slug'
-  id: '__root__' | '/' | '/$windowId' | '/posts/$slug'
+  to: '/' | '/$windowId' | '/blog' | '/posts/$slug'
+  id: '__root__' | '/' | '/$windowId' | '/blog' | '/posts/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   WindowIdRoute: typeof WindowIdRoute
+  BlogRoute: typeof BlogRoute
   PostsSlugRoute: typeof PostsSlugRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/blog': {
+      id: '/blog'
+      path: '/blog'
+      fullPath: '/blog'
+      preLoaderRoute: typeof BlogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/$windowId': {
       id: '/$windowId'
       path: '/$windowId'
@@ -88,6 +105,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   WindowIdRoute: WindowIdRoute,
+  BlogRoute: BlogRoute,
   PostsSlugRoute: PostsSlugRoute,
 }
 export const routeTree = rootRouteImport

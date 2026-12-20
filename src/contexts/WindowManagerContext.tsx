@@ -13,7 +13,7 @@ const WindowManagerContext = createContext<WindowManagerContextType | undefined>
 
 const createInitialState = (): WindowState[] => {
   const { innerWidth, innerHeight } = window
-  return windowDefs.map(({ id, defaultPosition, openByDefault = false, opensMaximized = false }, index) => ({
+  return windowDefs.map(({ id, defaultPosition, openByDefault = false }, index) => ({
     id,
     position: {
       x: Math.round(defaultPosition.x * innerWidth),
@@ -22,8 +22,7 @@ const createInitialState = (): WindowState[] => {
     zIndex: id === 'my-world' ? windowDefs.length + 1 : index + 1,
     isOpen: openByDefault && (!isMobileWidth(innerWidth) || id === 'my-world'),
     isMinimized: false,
-    isMaximized: opensMaximized,
-    opensMaximized,
+    isMaximized: false,
   }))
 }
 
