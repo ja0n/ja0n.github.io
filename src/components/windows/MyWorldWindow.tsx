@@ -2,6 +2,7 @@ import { KeyboardEvent, ReactNode, useRef } from 'react'
 import { useNavigate, useSearch } from '@tanstack/react-router'
 import { DraggableWindow } from '../DraggableWindow'
 import { ControlPanel } from '../ControlPanel'
+import { WindowLink } from '../WindowLink'
 import bio from '../../content/bio.md'
 import contact from '../../content/contact.md'
 import interests from '../../content/interests.md'
@@ -28,14 +29,15 @@ const Bio = () => (
 
 const Projects = () => (
   <ul className="document project-list">
-    {projects.map(({ name, description, tech, url, demo }) => (
+    {projects.map(({ name, description, tech, url, demo, demoWindow }) => (
       <li key={name}>
         <h2>{url ? <a href={url} target="_blank" rel="noopener">{name}</a> : name}</h2>
         <p>{description}</p>
         <p className="project-meta">{tech}</p>
         {demo && (
           <p className="project-meta">
-            <a href={demo} target="_blank" rel="noopener">Live demo</a>
+            {demoWindow && <WindowLink id={demoWindow}>Live demo</WindowLink>}
+            <a href={demo} target="_blank" rel="noopener">{demoWindow ? 'Open in new tab' : 'Live demo'}</a>
           </p>
         )}
       </li>

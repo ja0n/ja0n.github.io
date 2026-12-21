@@ -12,7 +12,12 @@ const markdown: Plugin = {
   },
 }
 
+// On the live site the demo shares our origin, which its workers need
+const proxy = { '/soul-flame-cv': { target: 'https://ja0n.github.io', changeOrigin: true } }
+
 export default defineConfig({
+  server: { proxy },
+  preview: { proxy },
   plugins: [markdown, react()],
   // react-draggable reads this while dragging and there is no `process` in the browser
   define: { 'process.env.DRAGGABLE_DEBUG': 'false' },

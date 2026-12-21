@@ -7,7 +7,9 @@ import { DailyRoutineWindow } from './windows/DailyRoutineWindow'
 import { FunExeWindow } from './windows/FunExeWindow'
 import { FunWizardWindow } from './windows/FunWizardWindow'
 import { MyWorldWindow } from './windows/MyWorldWindow'
+import { PlotterWindow } from './windows/PlotterWindow'
 import { RotatingGlobeWindow } from './windows/RotatingGlobeWindow'
+import { SoulFlameWindow } from './windows/SoulFlameWindow'
 import { VibeCheckWindow } from './windows/VibeCheckWindow'
 
 export const Desktop = ({ children }: { children: ReactNode }) => {
@@ -30,6 +32,8 @@ export const Desktop = ({ children }: { children: ReactNode }) => {
         <FunWizardWindow />
         <DailyRoutineWindow />
         <RotatingGlobeWindow />
+        <SoulFlameWindow />
+        <PlotterWindow />
         {children}
       </main>
       <Taskbar />

@@ -126,6 +126,24 @@ a:focus-visible,
   pointer-events: none;
 }
 
+.demo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.demo > * {
+  flex: none;
+  margin: 0;
+}
+
+.demo > iframe {
+  flex: 1 1 380px;
+  width: 100%;
+  min-height: 120px;
+  border: 0;
+}
+
 .desktop-window .title-bar {
   flex: none;
   user-select: none;

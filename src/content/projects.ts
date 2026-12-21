@@ -4,6 +4,8 @@ export interface Project {
   tech: string
   url?: string
   demo?: string
+  /** Id of the window that runs the demo on the desktop */
+  demoWindow?: string
 }
 
 export const projects: Project[] = [
@@ -28,11 +30,14 @@ export const projects: Project[] = [
     tech: 'JavaScript',
     url: 'https://github.com/ja0n/plotter.js',
     demo: 'https://ja0n.github.io/plotter.js/',
+    demoWindow: 'plotter',
   },
   {
     name: 'Soul Flame CV',
     description: 'A video filter that wraps people in flames, from a file or a live webcam.',
-    tech: 'Python, OpenCV, pygame',
-    url: 'https://github.com/ja0n/soul_flame_cv',
+    tech: 'Python, OpenCV, pygame. Web version: JavaScript, WebGL, MediaPipe',
+    url: 'https://github.com/ja0n/soul-flame-cv',
+    demo: 'https://ja0n.github.io/soul-flame-cv/',
+    demoWindow: 'soul-flame',
   },
 ]
