@@ -30,12 +30,14 @@ const Projects = () => (
   <ul className="document project-list">
     {projects.map(({ name, description, tech, url, demo }) => (
       <li key={name}>
-        <h2>{url ? <a href={url}>{name}</a> : name}</h2>
+        <h2>{url ? <a href={url} target="_blank" rel="noopener">{name}</a> : name}</h2>
         <p>{description}</p>
-        <p className="project-meta">
-          <span>{tech}</span>
-          {demo && <a href={demo}>Live demo</a>}
-        </p>
+        <p className="project-meta">{tech}</p>
+        {demo && (
+          <p className="project-meta">
+            <a href={demo} target="_blank" rel="noopener">Live demo</a>
+          </p>
+        )}
       </li>
     ))}
   </ul>
