@@ -120,6 +120,12 @@ a:focus-visible,
   overflow: auto;
 }
 
+/* Iframes swallow mouse events, which breaks dragging, resizing and click to focus */
+.desktop:active iframe,
+.desktop-window:has(> .title-bar.inactive) iframe {
+  pointer-events: none;
+}
+
 .desktop-window .title-bar {
   flex: none;
   user-select: none;
