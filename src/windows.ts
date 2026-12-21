@@ -17,4 +17,5 @@ export const windowDefs: WindowDef[] = [
   { id: 'rotating-globe', title: 'Idk Maybe A Rotating Globe?', icon: 'hn-globe', defaultPosition: { x: 0.52, y: 0.48 }, openByDefault: true },
   { id: 'soul-flame', title: 'Soul Flame', icon: 'hn-fire', width: 520, defaultPosition: { x: 0.3, y: 0.08 } },
   { id: 'plotter', title: 'plotter.js', icon: 'hn-chart-line', width: 800, defaultPosition: { x: 0.2, y: 0.04 } },
+  { id: 'wirer-demos', title: 'Wirer', icon: 'hn-chart-network', width: 1240, defaultPosition: { x: 0.06, y: 0.03 } },
 ]

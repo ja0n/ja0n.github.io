@@ -105,6 +105,7 @@ a:focus-visible,
 
 .desktop-window.window:not(.full-screen) {
   min-width: 180px;
+  max-width: 92vw;
   min-height: 60px;
   overflow: hidden;
   resize: both;
@@ -142,6 +143,7 @@ a:focus-visible,
   width: 100%;
   min-height: 120px;
   border: 0;
+  background: #ffffff;
 }
 
 .desktop-window .title-bar {

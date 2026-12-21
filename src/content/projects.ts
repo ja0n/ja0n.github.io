@@ -15,7 +15,8 @@ export const projects: Project[] = [
       'Build interfaces out of nodes you connect with wires. The nodes are your own React components, and the resulting flow runs in the browser or in Node.js.',
     tech: 'TypeScript, React',
     url: 'https://github.com/ja0n/wirer',
-    demo: 'https://ja0n.github.io/wirer/',
+    demo: 'https://ja0n.github.io/wirer/?path=/story/demos--fractal-tree',
+    demoWindow: 'wirer-demos',
   },
   {
     name: 'Table extractor',

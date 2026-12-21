@@ -4,13 +4,14 @@ import { startRipples } from '../ripples'
 import { DesktopIcons } from './DesktopIcons'
 import { Taskbar } from './Taskbar'
 import { DailyRoutineWindow } from './windows/DailyRoutineWindow'
+import { DemoWindow } from './windows/DemoWindow'
 import { FunExeWindow } from './windows/FunExeWindow'
 import { FunWizardWindow } from './windows/FunWizardWindow'
 import { MyWorldWindow } from './windows/MyWorldWindow'
-import { PlotterWindow } from './windows/PlotterWindow'
 import { RotatingGlobeWindow } from './windows/RotatingGlobeWindow'
 import { SoulFlameWindow } from './windows/SoulFlameWindow'
 import { VibeCheckWindow } from './windows/VibeCheckWindow'
+import { WirerWindow } from './windows/WirerWindow'
 
 export const Desktop = ({ children }: { children: ReactNode }) => {
   const { settings } = useSettings()
@@ -33,7 +34,8 @@ export const Desktop = ({ children }: { children: ReactNode }) => {
         <DailyRoutineWindow />
         <RotatingGlobeWindow />
         <SoulFlameWindow />
-        <PlotterWindow />
+        <DemoWindow id="plotter" name="plotter.js" url="https://ja0n.github.io/plotter.js/" />
+        <WirerWindow />
         {children}
       </main>
       <Taskbar />
