@@ -79,7 +79,7 @@ export const DraggableWindow = ({ id, children, frameless }: DraggableWindowProp
         aria-label={def.title}
         tabIndex={-1}
         className={`desktop-window ${frameless ? 'awesome-box' : 'window'} ${isFullScreen ? 'full-screen' : ''}`}
-        style={{ width: isFullScreen ? undefined : def.width, zIndex, display: isMinimized ? 'none' : undefined }}
+        style={{ width: def.width, zIndex, display: isMinimized ? 'none' : undefined }}
         onPointerDown={() => dispatch({ type: 'focus', id })}
       >
         {frameless ? <div className="window">{titleBar}</div> : titleBar}
