@@ -19,6 +19,14 @@ export const projects: Project[] = [
     demoWindow: 'wirer-demos',
   },
   {
+    name: 'Soul Flame CV',
+    description: 'A video filter that wraps people in flames, from a file or a live webcam.',
+    tech: 'Python, OpenCV, pygame. Web version: JavaScript, WebGL, MediaPipe',
+    url: 'https://github.com/ja0n/soul-flame-cv',
+    demo: 'https://ja0n.github.io/soul-flame-cv/',
+    demoWindow: 'soul-flame',
+  },
+  {
     name: 'Table extractor',
     description:
       'Finds tables in PDFs and photos and reads their contents, using computer vision and OCR.',
@@ -32,13 +40,5 @@ export const projects: Project[] = [
     url: 'https://github.com/ja0n/plotter.js',
     demo: 'https://ja0n.github.io/plotter.js/',
     demoWindow: 'plotter',
-  },
-  {
-    name: 'Soul Flame CV',
-    description: 'A video filter that wraps people in flames, from a file or a live webcam.',
-    tech: 'Python, OpenCV, pygame. Web version: JavaScript, WebGL, MediaPipe',
-    url: 'https://github.com/ja0n/soul-flame-cv',
-    demo: 'https://ja0n.github.io/soul-flame-cv/',
-    demoWindow: 'soul-flame',
   },
 ]
