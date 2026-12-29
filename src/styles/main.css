@@ -81,6 +81,9 @@ a:focus-visible,
 
 .desktop-icons span {
   padding: 1px 3px;
+  /* An odd width centers on half a pixel, which blurs the pixel font */
+  width: calc-size(fit-content, round(up, size, 2px));
+  text-align: left;
 }
 
 .desktop-icons a:hover span,
