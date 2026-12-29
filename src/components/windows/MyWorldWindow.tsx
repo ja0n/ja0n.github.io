@@ -18,10 +18,11 @@ const Bio = () => (
     <Document source={bio} />
     <iframe
       className="youtube-video"
-      src="https://www.youtube.com/embed/APx2yFA0-B4"
-      title="Bruce Lee: Be like water"
+      src="https://www.youtube-nocookie.com/embed/nzQWYHHqvIw"
+      title="Bruce Lee Philosophy"
       loading="lazy"
       allow="encrypted-media; picture-in-picture"
+      referrerPolicy="strict-origin-when-cross-origin"
       allowFullScreen
     />
   </>
