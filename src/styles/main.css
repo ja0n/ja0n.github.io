@@ -324,6 +324,52 @@ pre.camouflage {
   letter-spacing: 4px;
 }
 
+.awesome-box .wave {
+  display: inline-block;
+  white-space: pre;
+  animation:
+    wave 1.6s ease-in-out infinite,
+    rim 2.4s linear infinite;
+  animation-delay: calc(var(--i) * 0.09s - 3s);
+}
+
+@keyframes wave {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+  }
+
+  30% {
+    transform: translateY(-0.14em);
+  }
+}
+
+@keyframes rim {
+  0%,
+  100% {
+    text-shadow: rgb(209, 87, 158) -2px 0 2px, rgb(209, 87, 158) 0 -2px 2px, rgb(239, 241, 243) 2px 0 2px, rgb(239, 241, 243) 0 2px 2px;
+  }
+
+  25% {
+    text-shadow: rgb(209, 87, 158) 0 -2px 2px, rgb(209, 87, 158) 2px 0 2px, rgb(239, 241, 243) 0 2px 2px, rgb(239, 241, 243) -2px 0 2px;
+  }
+
+  50% {
+    text-shadow: rgb(209, 87, 158) 2px 0 2px, rgb(209, 87, 158) 0 2px 2px, rgb(239, 241, 243) -2px 0 2px, rgb(239, 241, 243) 0 -2px 2px;
+  }
+
+  75% {
+    text-shadow: rgb(209, 87, 158) 0 2px 2px, rgb(209, 87, 158) -2px 0 2px, rgb(239, 241, 243) 0 -2px 2px, rgb(239, 241, 243) 2px 0 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .awesome-box .wave {
+    animation: none;
+  }
+}
+
 .taskbar {
   position: absolute;
   inset: auto 0 0;
