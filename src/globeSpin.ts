@@ -1,20 +1,27 @@
-export const GLOBE_FRAMES = 225
-// Frames per second of the original animation
-export const START_SPEED = 50
+// Radians per second, one turn in 4.5s
+export const START_SPEED = (2 * Math.PI) / 4.5
 export const MAX_SPEED = START_SPEED * 4
-const FRICTION = START_SPEED / 20
+// Friction stops the globe, and drag brakes fast spins harder
+const FRICTION = 0.044
+const DRAG = 0.2
+const RADIUS_PX = 80
 
-export interface Spin {
-  frame: number
-  speed: number
+/** Turn around the screen's horizontal (x) and vertical (y) axes */
+export interface Turn {
+  x: number
+  y: number
 }
 
-export const rotate = (frame: number, delta: number) =>
-  (((frame + delta) % GLOBE_FRAMES) + GLOBE_FRAMES) % GLOBE_FRAMES
+export const speedOf = ({ x, y }: Turn) => Math.hypot(x, y)
 
-export const clampSpeed = (speed: number) => Math.max(-MAX_SPEED, Math.min(speed, MAX_SPEED))
+const scale = ({ x, y }: Turn, factor: number): Turn => ({ x: x * factor, y: y * factor })
 
-export const stepSpin = ({ frame, speed }: Spin, seconds: number): Spin => ({
-  frame: rotate(frame, speed * seconds),
-  speed: Math.sign(speed) * Math.max(0, Math.abs(speed) - FRICTION * seconds),
-})
+// Dragging down turns around the horizontal axis, dragging right around the vertical one
+export const fromDrag = (dx: number, dy: number): Turn => ({ x: dy / RADIUS_PX, y: dx / RADIUS_PX })
+
+export const clampSpin = (spin: Turn) => scale(spin, Math.min(1, MAX_SPEED / (speedOf(spin) || 1)))
+
+export const slowDown = (spin: Turn, seconds: number) => {
+  const speed = speedOf(spin)
+  return speed ? scale(spin, Math.max(0, speed - (FRICTION + DRAG * speed) * seconds) / speed) : spin
+}

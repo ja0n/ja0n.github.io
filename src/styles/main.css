@@ -289,7 +289,7 @@ pre.camouflage {
   height: 165px;
   margin: 0 auto 8px;
   cursor: grab;
-  touch-action: pan-y;
+  touch-action: none;
 }
 
 .globe-spin {

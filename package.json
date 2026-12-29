@@ -14,6 +14,7 @@
     "@hackernoon/pixel-icon-library": "^1.1.0",
     "@tanstack/react-router": "^1.45.2",
     "98.css": "^0.1.21",
+    "globe.gl": "^2.46.2",
     "highlight.js": "^11.13.0",
     "jquery": "^4.1.0",
     "jquery.ripples": "^0.6.3",
