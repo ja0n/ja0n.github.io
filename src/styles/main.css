@@ -284,6 +284,46 @@ pre.camouflage {
   padding-bottom: 6px;
 }
 
+.hearts {
+  overflow: hidden;
+}
+
+.hearts span {
+  position: relative;
+  /* The default auto cannot be animated from */
+  left: 0;
+}
+
+.hearts.flying span {
+  animation: fly 1.2s linear 2;
+  animation-delay: calc(var(--i) * 0.08s);
+}
+
+/* Out past the right edge, then back in from beside the character */
+@keyframes fly {
+  60% {
+    left: 320px;
+    opacity: 1;
+  }
+
+  61% {
+    left: -6em;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hearts.flying span {
+    animation-name: pulse;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.2;
+  }
+}
+
 .globe {
   width: 165px;
   height: 165px;
