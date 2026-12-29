@@ -229,6 +229,23 @@ html:has(.blog-page) {
     padding-block: 5px;
   }
 
+  .blog-sidebar .window-body > details > summary {
+    display: block;
+    text-align: center;
+  }
+
+  .blog-sidebar .window-body > details > summary::after {
+    content: ' \25BE';
+  }
+
+  .blog-sidebar .window-body > details[open] > summary::after {
+    content: ' \25B4';
+  }
+
+  .blog-sidebar details .tree-view {
+    margin-bottom: 0;
+  }
+
   .document.blog-post {
     padding: 20px 16px 32px;
   }
