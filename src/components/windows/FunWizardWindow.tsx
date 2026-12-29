@@ -1,16 +1,19 @@
+import { MouseEvent } from 'react'
 import { DraggableWindow } from '../DraggableWindow'
 import { useWindowManager } from '../../contexts/WindowManagerContext'
 
 export const FunWizardWindow = () => {
   const { dispatch } = useWindowManager()
 
-  const randomizePosition = () => {
+  const randomizePosition = (e: MouseEvent<HTMLButtonElement>) => {
+    const node = e.currentTarget.closest<HTMLElement>('.desktop-window')!
+    const area = node.parentElement!
     dispatch({
       type: 'move',
       id: 'fun-wizard',
       position: {
-        x: Math.floor(Math.random() * Math.max(0, window.innerWidth - 250)),
-        y: Math.floor(Math.random() * Math.max(0, window.innerHeight - 260)),
+        x: Math.floor(Math.random() * Math.max(0, area.clientWidth - node.offsetWidth)),
+        y: Math.floor(Math.random() * Math.max(0, area.clientHeight - node.offsetHeight)),
       },
     })
   }
