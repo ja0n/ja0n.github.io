@@ -103,7 +103,7 @@ a:focus-visible,
   outline: none;
 }
 
-.desktop-window.window:not(.full-screen) {
+.desktop-window.window:not(.full-screen, .mobile) {
   min-width: 180px;
   max-width: 92vw;
   min-height: 60px;
@@ -111,7 +111,21 @@ a:focus-visible,
   resize: both;
 }
 
-.desktop-window::-webkit-resizer {
+.desktop-window.mobile .title-bar {
+  touch-action: none;
+}
+
+.resize-grip {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 28px;
+  height: 28px;
+  touch-action: none;
+}
+
+.desktop-window::-webkit-resizer,
+.resize-grip {
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpath d='M0 12 12 0M4 12 12 4M8 12 12 8' stroke='%23fff'/%3E%3Cpath d='M1.5 12 12 1.5M5.5 12 12 5.5M9.5 12 12 9.5' stroke='%23808080' stroke-width='1.4'/%3E%3C/svg%3E") right 2px bottom 2px no-repeat;
 }
 
@@ -426,10 +440,6 @@ pre.camouflage {
   .taskbar-windows button {
     flex: 0 1 36px;
     justify-content: center;
-  }
-
-  .awesome-box.full-screen {
-    height: auto !important;
   }
 
   .awesome-box h5 {
