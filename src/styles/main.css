@@ -259,7 +259,7 @@ a:focus-visible,
 }
 
 .my-world [role='tabpanel'] {
-  flex: 1 1 340px;
+  flex: 1 1 418px;
   min-height: 120px;
   box-sizing: border-box;
   overflow: auto;
