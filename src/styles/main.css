@@ -284,6 +284,12 @@ pre.camouflage {
   padding-bottom: 6px;
 }
 
+/* Fits the longest reading, so the other fields stay put */
+.status-bar-field.cpu-usage {
+  flex: 0 0 120px;
+  white-space: nowrap;
+}
+
 .hearts {
   overflow: hidden;
 }

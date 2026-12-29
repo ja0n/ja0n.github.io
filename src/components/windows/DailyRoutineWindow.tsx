@@ -1,4 +1,4 @@
-import { CSSProperties, useEffect, useState } from 'react'
+import { CSSProperties, ReactNode, useEffect, useState } from 'react'
 import { useWindowManager } from '../../contexts/WindowManagerContext'
 import { DraggableWindow } from '../DraggableWindow'
 
@@ -7,6 +7,23 @@ const ART = ` ˚∧＿∧  　+        —̳͟͞͞💗
 (つ　 <                —̳͟͞͞💗
 ｜　 _つ      +  —̳͟͞͞💗         —̳͟͞͞💗 ˚
 \`し´`.split(/(—\S*\s?💗)/u)
+
+const readCpu = () => (Math.random() < 0.2 ? (
+  <>
+    <b>NaN%</b> xD
+  </>
+) : `${Math.floor(Math.random() * 101)}%`)
+
+const CpuUsage = () => {
+  const [usage, setUsage] = useState<ReactNode>('13%')
+
+  useEffect(() => {
+    const timer = setInterval(() => setUsage(readCpu()), 1000)
+    return () => clearInterval(timer)
+  }, [])
+
+  return <p className="status-bar-field cpu-usage">CPU Usage: {usage}</p>
+}
 
 const Routine = () => {
   const { windows } = useWindowManager()
@@ -55,7 +72,7 @@ const Routine = () => {
       <div className="status-bar">
         <p className="status-bar-field">Press F1 for help</p>
         <p className="status-bar-field">F1??</p>
-        <p className="status-bar-field">CPU Usage: 13%</p>
+        <CpuUsage />
       </div>
     </>
   )
