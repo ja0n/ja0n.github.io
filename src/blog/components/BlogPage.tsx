@@ -1,13 +1,36 @@
 import { useEffect, useState, type MouseEvent } from 'react';
+import { Link } from '@tanstack/react-router';
+import { useViewport } from '../../viewport';
 import { getAllPosts, getPostBySlug } from '../utils/postLoader';
 import { sketchCode } from '../utils/sketch';
 import { BlogSidebar } from './BlogSidebar';
 import { SketchWindow } from './SketchWindow';
 import '../styles.css';
 
+const ScrollBar = () => {
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const update = () => setIsScrolled(window.scrollY > 200);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, []);
+
+  if (!isScrolled) return null;
+
+  return (
+    <nav className="blog-bar" aria-label="Page">
+      <button type="button" onClick={() => window.scrollTo({ top: 0 })}>Go to Top</button>
+      <Link to="/" className="link-button">Back to Website</Link>
+    </nav>
+  );
+};
+
 /** Shows the newest post when there is no slug. */
 export const BlogPage = ({ slug }: { slug?: string }) => {
   const post = slug ? getPostBySlug(slug) : getAllPosts()[0];
+  const { isMobile } = useViewport();
   const emptyTitle = slug ? 'Post not found' : 'No posts yet';
   const [sketch, setSketch] = useState<{ code: string; run: number } | null>(null);
 
@@ -53,6 +76,7 @@ export const BlogPage = ({ slug }: { slug?: string }) => {
           <SketchWindow key={sketch.run} code={sketch.code} onClose={() => setSketch(null)} />
         </aside>
       )}
+      {isMobile && <ScrollBar />}
     </div>
   );
 };

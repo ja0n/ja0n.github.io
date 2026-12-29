@@ -246,7 +246,46 @@ html:has(.blog-page) {
     margin-bottom: 0;
   }
 
+  .blog-page {
+    padding-bottom: 52px;
+  }
+
+  .blog-widgets {
+    bottom: 52px;
+  }
+
+  .blog-bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 2;
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    background: #c0c0c0;
+    box-shadow: inset 0 1px #ffffff, 0 -1px #808080;
+    font: 11px 'Pixelated MS Sans Serif', Arial;
+    -webkit-font-smoothing: none;
+  }
+
+  .blog-bar > * {
+    flex: 1;
+    font: inherit;
+    min-height: 34px;
+    text-align: center;
+  }
+
+  .blog-bar .link-button {
+    box-sizing: border-box;
+    padding-block: 10px;
+  }
+
   .document.blog-post {
     padding: 20px 16px 32px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.blog-page) {
+    scroll-behavior: smooth;
   }
 }
